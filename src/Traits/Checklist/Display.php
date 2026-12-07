@@ -20,6 +20,8 @@ use SugarCommerce\Plugin\Assets;
  * Drawing a checklist as a card or a dashboard widget, with its script.
  *
  * Part of Checklist: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Display {
 
@@ -33,6 +35,7 @@ trait Display {
 	 *                                   next task and the rest behind Show All.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function html( array $args = [] ): string {
 		if ( ! $this->is_visible() ) {
@@ -48,6 +51,7 @@ trait Display {
 	 * @param array<string, mixed> $args As html().
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function render( array $args = [] ): void {
 		echo $this->html( $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped as it is built.
@@ -61,6 +65,7 @@ trait Display {
 	 * time for the script and late for the styles.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue(): void {
 		Assets::enqueue_style( Runtime::handle( 'checklist' ), __FILE__, 'css/checklist.css' );
@@ -76,6 +81,7 @@ trait Display {
 	 * Put the card on the dashboard, if it asked to be.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register_widget(): void {
 		$widget = $this->config['dashboard_widget'];

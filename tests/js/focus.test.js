@@ -7,6 +7,12 @@ import { describe, expect, test, vi } from 'vitest';
 import { focusOnOpen } from '../../assets/js/onboarding/focus';
 import { loadFinish, loadStep } from './support/wizard';
 
+/**
+ * Click an element.
+ *
+ * @param {Element} element The element.
+ * @return {MouseEvent} The event, to see whether it was cancelled.
+ */
 const click = ( element ) => {
 	const event = new window.MouseEvent( 'click', {
 		bubbles: true,

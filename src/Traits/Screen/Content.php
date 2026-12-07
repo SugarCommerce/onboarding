@@ -21,6 +21,8 @@ use SugarCommerce\Plugin\Build;
  * A step's own content: its prose, lists, links and the import step's wait.
  *
  * Part of Screen: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Content {
 
@@ -38,6 +40,7 @@ trait Content {
 	 * @param FieldSet|null        $set  Its fields.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function content( array $step, ?FieldSet $set ): void {
 		$this->prose( $step );
@@ -79,6 +82,7 @@ trait Content {
 	 * @param array<string, mixed> $section A step, or the finish screen.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function prose( array $section ): void {
 		if ( '' !== (string) $section['image'] ) {
@@ -98,6 +102,7 @@ trait Content {
 	 * @param array<int, array<string, string>> $items The items.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function items( array $items ): void {
 		if ( [] === $items ) {
@@ -144,6 +149,7 @@ trait Content {
 	 * @param array<int, array<string, mixed>> $links The links.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function links( array $links ): void {
 		if ( [] === $links ) {
@@ -187,6 +193,7 @@ trait Content {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function sync( array $step ): void {
 		$sync = self::find_sync( (string) $step['sync_id'] );
@@ -211,6 +218,7 @@ trait Content {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function waits_for_sync( array $step ): bool {
 		return 'sync' === (string) $step['type'] && null !== self::find_sync( (string) $step['sync_id'] );
@@ -227,6 +235,7 @@ trait Content {
 	 * @param string $id The sync's id.
 	 *
 	 * @return object|null The Sync, or null when there is none.
+	 * @since 1.0.0
 	 */
 	private static function find_sync( string $id ): ?object {
 		$sync = Build::sibling( __NAMESPACE__, 4, 'Jobs\\Sync' );

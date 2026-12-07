@@ -19,6 +19,8 @@ use SugarCommerce\Onboarding\Wizard;
  * The steps that apply, their order and statuses, and which one is current.
  *
  * Part of Wizard: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Steps {
 
@@ -30,6 +32,7 @@ trait Steps {
 	 * load after the plugin that owns the wizard.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	public function all_steps(): array {
 		if ( null !== $this->all_steps ) {
@@ -61,6 +64,7 @@ trait Steps {
 	 * naming it is refused.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	public function steps(): array {
 		$steps = [];
@@ -86,6 +90,7 @@ trait Steps {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function applies( string $key, array $step ): bool {
 		$rule = $step['show_if'];
@@ -124,6 +129,7 @@ trait Steps {
 	 * The keys of the steps that apply.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public function keys(): array {
 		return array_keys( $this->steps() );
@@ -135,6 +141,7 @@ trait Steps {
 	 * @param string $key The step's key.
 	 *
 	 * @return array<string, mixed>|null
+	 * @since 1.0.0
 	 */
 	public function step( string $key ): ?array {
 		return $this->steps()[ $key ] ?? null;
@@ -147,6 +154,7 @@ trait Steps {
 	 * @param int    $direction 1 for the next, -1 for the one before.
 	 *
 	 * @return string The step's key, or empty at either end.
+	 * @since 1.0.0
 	 */
 	public function adjacent( string $key, int $direction ): string {
 		$keys  = $this->keys();
@@ -165,6 +173,7 @@ trait Steps {
 	 * @param string $key The step's key.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_last( string $key ): bool {
 		return '' === $this->adjacent( $key, 1 );
@@ -176,6 +185,7 @@ trait Steps {
 	 * @param string $key The step's key.
 	 *
 	 * @return int Zero when it does not apply.
+	 * @since 1.0.0
 	 */
 	public function position( string $key ): int {
 		$index = array_search( $key, $this->keys(), true );
@@ -187,6 +197,7 @@ trait Steps {
 	 * The first step neither answered nor skipped.
 	 *
 	 * @return string Empty when every step has been dealt with.
+	 * @since 1.0.0
 	 */
 	public function resume_key(): string {
 		$state = $this->state()->get();
@@ -210,6 +221,7 @@ trait Steps {
 	 * @param string $key The step's key.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_reachable( string $key ): bool {
 		$position = $this->position( $key );
@@ -227,6 +239,7 @@ trait Steps {
 	 * The status of every step that applies.
 	 *
 	 * @return array<string, string> done, skipped or todo, keyed by step.
+	 * @since 1.0.0
 	 */
 	public function statuses(): array {
 		$state    = $this->state()->get();
@@ -252,6 +265,7 @@ trait Steps {
 	 * each step's title and status.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	public function progress(): array {
 		$state    = $this->state()->get();
@@ -288,6 +302,7 @@ trait Steps {
 	 * of a wizard already finished.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function current_key(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which step to show, not acting on it.
@@ -309,6 +324,7 @@ trait Steps {
 	 * congratulate somebody on setup they have not done.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_finish_screen(): bool {
 		if ( false === $this->config['finish'] || ! $this->is_completed() ) {

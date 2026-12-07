@@ -23,6 +23,8 @@ use SugarCommerce\Onboarding\Utils\Runtime;
  * registers a checklist once and this answers the card's buttons and puts it
  * on the dashboard if it asked. Nothing here is per wizard: that is Wizard's,
  * so two plugins each with a wizard do not have to agree about anything.
+ *
+ * @since 1.0.0
  */
 final class Onboarding {
 
@@ -59,6 +61,7 @@ final class Onboarding {
 	 * @param array<string, mixed> $config Its configuration.
 	 *
 	 * @return Wizard|null Null when the configuration cannot make one.
+	 * @since 1.0.0
 	 */
 	public static function register( string $id, array $config ): ?Wizard {
 		$id = sanitize_key( $id );
@@ -83,6 +86,7 @@ final class Onboarding {
 	 * @param array<string, mixed> $config Its configuration.
 	 *
 	 * @return Checklist|null Null when the configuration cannot make one.
+	 * @since 1.0.0
 	 */
 	public static function register_checklist( string $id, array $config ): ?Checklist {
 		$id = sanitize_key( $id );
@@ -106,6 +110,7 @@ final class Onboarding {
 	 * Attach the hooks every wizard and checklist shares, once.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function hook(): void {
 		if ( self::$hooked ) {
@@ -132,6 +137,7 @@ final class Onboarding {
 	 * @param string $id Its identifier.
 	 *
 	 * @return Wizard|null
+	 * @since 1.0.0
 	 */
 	public static function get( string $id ): ?Wizard {
 		return self::$wizards[ sanitize_key( $id ) ] ?? null;
@@ -141,6 +147,7 @@ final class Onboarding {
 	 * Every registered wizard.
 	 *
 	 * @return array<string, Wizard>
+	 * @since 1.0.0
 	 */
 	public static function all(): array {
 		return self::$wizards;
@@ -152,6 +159,7 @@ final class Onboarding {
 	 * @param string $id Its identifier.
 	 *
 	 * @return Checklist|null
+	 * @since 1.0.0
 	 */
 	public static function checklist( string $id ): ?Checklist {
 		return self::$checklists[ sanitize_key( $id ) ] ?? null;
@@ -161,6 +169,7 @@ final class Onboarding {
 	 * Every registered checklist.
 	 *
 	 * @return array<string, Checklist>
+	 * @since 1.0.0
 	 */
 	public static function checklists(): array {
 		return self::$checklists;
@@ -172,6 +181,7 @@ final class Onboarding {
 	 * @param string $id Its identifier.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function unregister( string $id ): bool {
 		$id = sanitize_key( $id );
@@ -191,6 +201,7 @@ final class Onboarding {
 	 * @param string $id Its identifier.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function unregister_checklist( string $id ): bool {
 		$id = sanitize_key( $id );
@@ -208,6 +219,7 @@ final class Onboarding {
 	 * The wizard whose page is being viewed, if any.
 	 *
 	 * @return Wizard|null
+	 * @since 1.0.0
 	 */
 	public static function current(): ?Wizard {
 		foreach ( self::$wizards as $wizard ) {
@@ -227,6 +239,7 @@ final class Onboarding {
 	 * Put every wizard on the menu.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function register_menus(): void {
 		foreach ( self::$wizards as $wizard ) {
@@ -238,6 +251,7 @@ final class Onboarding {
 	 * Take the hidden ones back off it.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function hide_menus(): void {
 		foreach ( self::$wizards as $wizard ) {
@@ -249,6 +263,7 @@ final class Onboarding {
 	 * Load what the wizard being viewed needs, and nothing anywhere else.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function enqueue(): void {
 		self::current()?->enqueue();
@@ -258,6 +273,7 @@ final class Onboarding {
 	 * Answer the checklist routes, and every wizard's buttons.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function register_endpoints(): void {
 		foreach ( self::$wizards as $wizard ) {
@@ -271,6 +287,7 @@ final class Onboarding {
 	 * Put the checklists that asked for it on the dashboard.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function register_widgets(): void {
 		foreach ( self::$checklists as $checklist ) {
@@ -291,6 +308,7 @@ final class Onboarding {
 	 * fires immediately before it prints them.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function quieten(): void {
 		$wizard = self::current();
@@ -310,6 +328,7 @@ final class Onboarding {
 	 * @param string $classes The body classes.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function body_class( string $classes ): string {
 		$wizard = self::current();
@@ -335,6 +354,7 @@ final class Onboarding {
 	 * Handle a step submission, and the redirect after activation.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function route(): void {
 		self::maybe_redirect();
@@ -349,6 +369,7 @@ final class Onboarding {
 	 * Send the user to a wizard once, after its plugin is activated.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function maybe_redirect(): void {
 		if ( wp_doing_ajax() ) {
@@ -393,6 +414,7 @@ final class Onboarding {
 	 * @param string $id The wizard's identifier.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function redirect_after_activation( string $id ): void {
 		set_transient( self::transient( sanitize_key( $id ) ), 1, 30 );
@@ -404,6 +426,7 @@ final class Onboarding {
 	 * @param string $id The wizard's identifier.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function transient( string $id ): string {
 		return Runtime::key( str_replace( '-', '_', $id ) . '_redirect' );

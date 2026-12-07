@@ -27,6 +27,8 @@ use SugarCommerce\Fields\Field;
  * its own; or, given a callback pair, to whatever the plugin already uses.
  * The third — every field in one option — is the kit's own OptionContext,
  * because that is exactly what it does.
+ *
+ * @since 1.0.0
  */
 final class Storage implements Context {
 
@@ -45,10 +47,12 @@ final class Storage implements Context {
 	private $writer;
 
 	/**
-	 * Construct.
+	 * Answers kept in an option per field, or through a reader and a
+	 * writer the plugin gives.
 	 *
 	 * @param callable|null $reader Reads a value, given a key and a default.
 	 * @param callable|null $writer Writes a value, given a key and a value.
+	 * @since 1.0.0
 	 */
 	public function __construct( ?callable $reader = null, ?callable $writer = null ) {
 		$this->reader = $reader;
@@ -62,6 +66,7 @@ final class Storage implements Context {
 	 * @param Field      $field     The field.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function read( int|string $object_id, Field $field ): mixed {
@@ -85,6 +90,7 @@ final class Storage implements Context {
 	 * @param mixed      $value     Sanitized, unslashed value.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function write( int|string $object_id, Field $field, mixed $value ): void {
@@ -109,6 +115,7 @@ final class Storage implements Context {
 	 * @param Field      $field     The field.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function delete( int|string $object_id, Field $field ): void {
@@ -133,6 +140,7 @@ final class Storage implements Context {
 	 * @param Field $field The field.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function key( Field $field ): string {
 		$option = (string) $field->get( 'option', '' );

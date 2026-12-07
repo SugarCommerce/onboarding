@@ -19,6 +19,8 @@ use SugarCommerce\Settings\Page;
  * Reading a wizard's configuration into steps, with their defaults and settings filled in.
  *
  * Part of Wizard: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Configuration {
 
@@ -29,6 +31,7 @@ trait Configuration {
 	 * @param array<string, mixed> $config Its configuration.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private static function normalize( string $id, array $config ): array {
 		$config = array_merge(
@@ -140,6 +143,7 @@ trait Configuration {
 	 * @param array<string, array<string, mixed>> $steps The steps.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	private static function normalize_steps( array $steps ): array {
 		$normalized = [];
@@ -198,6 +202,7 @@ trait Configuration {
 	 * @param array<string, array<string, mixed>> $steps The steps.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	private function with_settings( array $steps ): array {
 		$id = (string) $this->config['settings'];
@@ -243,6 +248,7 @@ trait Configuration {
 	 * wrong here.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function declare_config_keys(): void {
 		Field::allow_config_keys( [ 'option' ] );

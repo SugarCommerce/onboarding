@@ -36,6 +36,8 @@ use SugarCommerce\Onboarding\Utils\Runtime;
  * are, the one task to do next with its button, and the way back into the
  * wizard. The whole list is a disclosure away, and stays open for a person
  * who opens it.
+ *
+ * @since 1.0.0
  */
 final class ChecklistView {
 
@@ -47,9 +49,10 @@ final class ChecklistView {
 	private Checklist $checklist;
 
 	/**
-	 * Construct.
+	 * The view of one checklist.
 	 *
 	 * @param Checklist $checklist The checklist.
+	 * @since 1.0.0
 	 */
 	public function __construct( Checklist $checklist ) {
 		$this->checklist = $checklist;
@@ -62,6 +65,7 @@ final class ChecklistView {
 	 *                                   `layout`: "full" or "compact".
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function render( array $args = [] ): string {
 		$this->checklist->enqueue();
@@ -105,6 +109,7 @@ final class ChecklistView {
 	 * @param array<string, mixed> $args The drawing arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function context( array $args ): string {
 		return 'widget' === ( $args['context'] ?? '' ) ? 'widget' : 'card';
@@ -116,6 +121,7 @@ final class ChecklistView {
 	 * @param array<string, mixed> $args The drawing arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function layout( array $args ): string {
 		return 'compact' === ( $args['layout'] ?? '' ) ? 'compact' : 'full';
@@ -135,6 +141,7 @@ final class ChecklistView {
 	 * @param bool                 $expanded  Whether this person keeps the list open.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function compact( array $status, string $heading, bool $in_widget, bool $expanded ): string {
 		$complete = (bool) $status['complete'];
@@ -196,6 +203,7 @@ final class ChecklistView {
 	 * @param array<string, mixed> $status The checklist's status.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function next_line( array $status ): string {
 		$key  = (string) $status['next'];
@@ -225,6 +233,7 @@ final class ChecklistView {
 	 * @param bool                 $in_widget Whether a dashboard widget already titles it.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function header( array $status, string $heading, bool $in_widget ): string {
 		$complete    = (bool) $status['complete'];
@@ -267,6 +276,7 @@ final class ChecklistView {
 	 * @param string               $after  Markup after the bar, already escaped.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function meter( array $status, string $label, string $after ): string {
 		return sprintf(
@@ -285,6 +295,7 @@ final class ChecklistView {
 	 * The button that hides the card, if it may be hidden.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function dismiss_button(): string {
 		if ( ! $this->checklist->get( 'dismissible' ) ) {
@@ -308,6 +319,7 @@ final class ChecklistView {
 	 * A way back into the wizard, while it is unfinished.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function wizard_link(): string {
 		$wizard = Onboarding::get( (string) $this->checklist->get( 'wizard', '' ) );
@@ -332,6 +344,7 @@ final class ChecklistView {
 	 *                                        already shows it with its button.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function tasks( array $status, bool $open_next = true ): string {
 		$group = 'onboarding-checklist-' . sanitize_html_class( $this->checklist->id() );
@@ -388,6 +401,7 @@ final class ChecklistView {
 	 * @param bool                 $done Whether it is done.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function task_actions( string $key, array $task, bool $done ): string {
 		$html = '';
@@ -433,6 +447,7 @@ final class ChecklistView {
 	 * @param array<string, mixed> $args The card's `context` and `layout`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function dismissed( array $args = [] ): string {
 		return sprintf(

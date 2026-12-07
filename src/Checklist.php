@@ -31,6 +31,8 @@ use SugarCommerce\Onboarding\Traits\Checklist\Display;
  *
  * Hiding the card is per person: one administrator dismissing it does not
  * take it away from another who has not finished reading it.
+ *
+ * @since 1.0.0
  */
 final class Checklist {
 
@@ -69,10 +71,11 @@ final class Checklist {
 	private array $checked = [];
 
 	/**
-	 * Construct.
+	 * A checklist under an identifier, its configuration over the defaults.
 	 *
 	 * @param string               $id     The checklist's identifier.
 	 * @param array<string, mixed> $config Its configuration.
+	 * @since 1.0.0
 	 */
 	public function __construct( string $id, array $config ) {
 		$this->id     = $id;
@@ -112,6 +115,7 @@ final class Checklist {
 	 * The checklist's identifier.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function id(): string {
 		return $this->id;
@@ -124,6 +128,7 @@ final class Checklist {
 	 * @param mixed  $fallback Returned when it is not set.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	public function get( string $key, mixed $fallback = null ): mixed {
 		return $this->config[ $key ] ?? $fallback;
@@ -135,6 +140,7 @@ final class Checklist {
 	 * @param string $key The label.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function label( string $key ): string {
 		return (string) ( $this->config['labels'][ $key ] ?? '' );
@@ -144,6 +150,7 @@ final class Checklist {
 	 * Whether this user may see it and act on it.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_permitted(): bool {
 		return current_user_can( (string) $this->config['capability'] );
@@ -160,6 +167,7 @@ final class Checklist {
 	 * the plugin that owns the list can still add to it.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	public function tasks(): array {
 		if ( null === $this->tasks ) {
@@ -212,6 +220,7 @@ final class Checklist {
 	 * @param string $key The task's key.
 	 *
 	 * @return array<string, mixed>|null
+	 * @since 1.0.0
 	 */
 	public function task( string $key ): ?array {
 		return $this->tasks()[ $key ] ?? null;
@@ -223,6 +232,7 @@ final class Checklist {
 	 * @param string $key The task's key.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_manual( string $key ): bool {
 		$task = $this->task( $key );
@@ -241,6 +251,7 @@ final class Checklist {
 	 * @param string $key The task's key.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_done( string $key ): bool {
 		if ( isset( $this->checked[ $key ] ) ) {
@@ -284,6 +295,7 @@ final class Checklist {
 	 * @param bool   $done Whether it is done.
 	 *
 	 * @return bool False when the task does not exist or is worked out.
+	 * @since 1.0.0
 	 */
 	public function mark( string $key, bool $done ): bool {
 		if ( ! $this->is_manual( $key ) ) {
@@ -318,6 +330,7 @@ final class Checklist {
 	 * The tasks ticked by hand.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	private function ticked(): array {
 		$stored = get_option( $this->state_option(), [] );
@@ -329,6 +342,7 @@ final class Checklist {
 	 * The option holding what was ticked by hand.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function state_option(): string {
 		return str_replace( '-', '_', sanitize_key( $this->id ) ) . '_checklist';
@@ -341,6 +355,7 @@ final class Checklist {
 	 * again in the same request.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function refresh(): void {
 		$this->checked = [];
@@ -357,6 +372,7 @@ final class Checklist {
 	 * everything required is done, and each task with its own status.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	public function status(): array {
 		$tasks    = [];
@@ -424,6 +440,7 @@ final class Checklist {
 	 * @param array<string, array<string, mixed>> $tasks Each task's status.
 	 *
 	 * @return string The task's key, or nothing when every task is done.
+	 * @since 1.0.0
 	 */
 	private static function next_of( array $tasks ): string {
 		$open     = array_filter( $tasks, static fn( array $task ): bool => ! $task['done'] );
@@ -436,6 +453,7 @@ final class Checklist {
 	 * Whether every task that is not optional is done.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_complete(): bool {
 		return (bool) $this->status()['complete'];

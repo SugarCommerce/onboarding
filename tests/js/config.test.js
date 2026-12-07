@@ -6,6 +6,12 @@ import { describe, expect, test } from 'vitest';
 
 import { cardSettings, formSettings } from '../../assets/js/lib/config';
 
+/**
+ * Put some markup on the page.
+ *
+ * @param {string} html The markup.
+ * @return {Element} Its first element.
+ */
 const element = ( html ) => {
 	document.body.innerHTML = html;
 

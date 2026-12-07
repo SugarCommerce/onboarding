@@ -27,6 +27,8 @@ use SugarCommerce\Onboarding\Traits\Wizard\Admin;
  * whether or not anybody looks at the page — which steps apply, which one is
  * current, whether this user may submit it, what a submission sanitizes to,
  * whether it passes, where it is stored, and when the wizard is finished.
+ *
+ * @since 1.0.0
  */
 final class Wizard {
 
@@ -89,10 +91,11 @@ final class Wizard {
 	private string $hook = '';
 
 	/**
-	 * Construct.
+	 * A wizard under an identifier, its configuration normalised.
 	 *
 	 * @param string               $id     The wizard's identifier.
 	 * @param array<string, mixed> $config Its configuration.
+	 * @since 1.0.0
 	 */
 	public function __construct( string $id, array $config ) {
 		$this->id     = $id;
@@ -103,6 +106,7 @@ final class Wizard {
 	 * The wizard's identifier.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function id(): string {
 		return $this->id;
@@ -115,6 +119,7 @@ final class Wizard {
 	 * @param mixed  $fallback Returned when it is not set.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	public function get( string $key, mixed $fallback = null ): mixed {
 		return $this->config[ $key ] ?? $fallback;
@@ -126,6 +131,7 @@ final class Wizard {
 	 * @param string $key The label.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function label( string $key ): string {
 		return (string) ( $this->config['labels'][ $key ] ?? '' );
@@ -135,6 +141,7 @@ final class Wizard {
 	 * The page slug.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function slug(): string {
 		return (string) $this->config['menu_slug'];
@@ -144,6 +151,7 @@ final class Wizard {
 	 * Whether this user may run the wizard.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_permitted(): bool {
 		return current_user_can( (string) $this->config['capability'] );
@@ -153,6 +161,7 @@ final class Wizard {
 	 * Where progress is kept.
 	 *
 	 * @return State
+	 * @since 1.0.0
 	 */
 	public function state(): State {
 		return new State( (string) $this->config['state_option'] );
@@ -182,6 +191,7 @@ final class Wizard {
 	 * @param array<string, mixed> $args Anything else to add to the query.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function url( string $step = '', array $args = [] ): string {
 		global $_parent_pages;
@@ -209,6 +219,7 @@ final class Wizard {
 	 * The URL of the screen after the last step.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function finish_url(): string {
 		return $this->url( '', [ 'finished' => 1 ] );
@@ -218,6 +229,7 @@ final class Wizard {
 	 * Where leaving the wizard goes.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function exit_url(): string {
 		$url = (string) $this->config['exit_url'];
@@ -233,6 +245,7 @@ final class Wizard {
 	 * Whether the wizard has been finished.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_completed(): bool {
 		return $this->state()->get()['completed'] > 0;
@@ -242,6 +255,7 @@ final class Wizard {
 	 * Record that it has been finished.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function complete(): void {
 		$this->state()->complete();
@@ -263,6 +277,7 @@ final class Wizard {
 	 * runs again with each of them filled in.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function reset(): bool {
 		$reset = $this->state()->reset();

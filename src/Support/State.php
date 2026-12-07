@@ -24,6 +24,8 @@ namespace SugarCommerce\Onboarding\Support;
  * The answers themselves are not here. They go wherever the wizard says —
  * usually the option the plugin's settings screen already reads — so resetting
  * the progress runs the wizard again with every answer filled in.
+ *
+ * @since 1.0.0
  */
 final class State {
 
@@ -35,9 +37,10 @@ final class State {
 	private string $option;
 
 	/**
-	 * Construct.
+	 * A wizard's progress, kept in one option.
 	 *
 	 * @param string $option The option name.
+	 * @since 1.0.0
 	 */
 	public function __construct( string $option ) {
 		$this->option = $option;
@@ -47,6 +50,7 @@ final class State {
 	 * The option name.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function option(): string {
 		return $this->option;
@@ -56,6 +60,7 @@ final class State {
 	 * Everything stored, with every key present.
 	 *
 	 * @return array{started: int, updated: int, current: string, done: string[], skipped: string[], completed: int}
+	 * @since 1.0.0
 	 */
 	public function get(): array {
 		$stored = get_option( $this->option, [] );
@@ -77,6 +82,7 @@ final class State {
 	 * @param string $key The step.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_done( string $key ): bool {
 		return in_array( $key, $this->get()['done'], true );
@@ -88,6 +94,7 @@ final class State {
 	 * @param string $key The step.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_skipped( string $key ): bool {
 		return in_array( $key, $this->get()['skipped'], true );
@@ -102,6 +109,7 @@ final class State {
 	 * @param string $key The step.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function mark_done( string $key ): void {
 		$state = $this->get();
@@ -122,6 +130,7 @@ final class State {
 	 * @param string $key The step.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function mark_skipped( string $key ): void {
 		$state = $this->get();
@@ -140,6 +149,7 @@ final class State {
 	 * @param string $key The step.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function set_current( string $key ): void {
 		$state = $this->get();
@@ -153,6 +163,7 @@ final class State {
 	 * Record the wizard as finished.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function complete(): void {
 		$state = $this->get();
@@ -167,6 +178,7 @@ final class State {
 	 * Forget all of it.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function reset(): bool {
 		return delete_option( $this->option );
@@ -178,6 +190,7 @@ final class State {
 	 * @param array<string, mixed> $state The state.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function put( array $state ): void {
 		$now = time();

@@ -37,6 +37,8 @@ use WP_REST_Server;
  * check that a cookie-authenticated request came from its own pages. An
  * anonymous request is refused before anything is looked up, so it cannot
  * learn which checklists exist.
+ *
+ * @since 1.0.0
  */
 final class Controller {
 
@@ -51,6 +53,7 @@ final class Controller {
 	 * Register the routes.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register_routes(): void {
 		$namespace = Runtime::rest_namespace();
@@ -136,6 +139,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return bool|WP_Error
+	 * @since 1.0.0
 	 */
 	public function can_use_checklist( WP_REST_Request $request ): bool|WP_Error {
 		if ( ! is_user_logged_in() ) {
@@ -157,6 +161,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return bool|WP_Error
+	 * @since 1.0.0
 	 */
 	public function can_use_wizard( WP_REST_Request $request ): bool|WP_Error {
 		if ( ! is_user_logged_in() ) {
@@ -178,6 +183,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return WP_REST_Response
+	 * @since 1.0.0
 	 */
 	public function read_checklist( WP_REST_Request $request ): WP_REST_Response {
 		$checklist = $this->checklist( $request );
@@ -194,6 +200,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function dismiss( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$checklist = $this->checklist( $request );
@@ -220,6 +227,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function mark( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$checklist = $this->checklist( $request );
@@ -257,6 +265,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return WP_REST_Response
+	 * @since 1.0.0
 	 */
 	public function expand( WP_REST_Request $request ): WP_REST_Response {
 		$expanded = (bool) $request->get_param( 'expanded' );
@@ -278,6 +287,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return WP_REST_Response
+	 * @since 1.0.0
 	 */
 	public function read_wizard( WP_REST_Request $request ): WP_REST_Response {
 		$wizard = Onboarding::get( (string) $request->get_param( 'id' ) );
@@ -291,6 +301,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return Checklist
+	 * @since 1.0.0
 	 */
 	private function checklist( WP_REST_Request $request ): Checklist {
 		return Onboarding::checklist( (string) $request->get_param( 'id' ) ) ?? new Checklist( '', [] );
@@ -303,6 +314,7 @@ final class Controller {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	private function context( WP_REST_Request $request ): array {
 		$args = [
@@ -320,6 +332,7 @@ final class Controller {
 	 * The refusal for somebody who may not.
 	 *
 	 * @return WP_Error
+	 * @since 1.0.0
 	 */
 	private static function forbidden(): WP_Error {
 		return new WP_Error(

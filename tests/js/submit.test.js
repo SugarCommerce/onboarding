@@ -8,6 +8,12 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { oneAtATime } from '../../assets/js/onboarding/submit';
 import { loadStep } from './support/wizard';
 
+/**
+ * Submit a form the way a browser does: an event that can be cancelled.
+ *
+ * @param {HTMLFormElement} form The form.
+ * @return {Event} The event, to see whether it was cancelled.
+ */
 const submit = ( form ) => {
 	const event = new window.Event( 'submit', {
 		bubbles: true,
@@ -19,6 +25,12 @@ const submit = ( form ) => {
 	return event;
 };
 
+/**
+ * Whether each of a form's buttons is disabled.
+ *
+ * @param {HTMLFormElement} form The form.
+ * @return {boolean[]} One for each button, in order.
+ */
 const disabled = ( form ) =>
 	Array.from( form.querySelectorAll( '.onboarding__actions button' ) ).map(
 		( button ) => button.disabled

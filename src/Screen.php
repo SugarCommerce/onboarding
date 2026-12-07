@@ -40,6 +40,8 @@ use SugarCommerce\Onboarding\Traits\Screen\Content;
  * Errors are listed once at the top, each linking to its field, and said
  * again beside the field by the kit. The list is what is announced and what
  * gets the focus; the message by the field is what is in view while fixing it.
+ *
+ * @since 1.0.0
  */
 final class Screen {
 
@@ -64,9 +66,10 @@ final class Screen {
 	private Wizard $wizard;
 
 	/**
-	 * Construct.
+	 * The screen of one wizard.
 	 *
 	 * @param Wizard $wizard The wizard.
+	 * @since 1.0.0
 	 */
 	public function __construct( Wizard $wizard ) {
 		$this->wizard = $wizard;
@@ -76,6 +79,7 @@ final class Screen {
 	 * Draw the current step, or the finish screen.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function render(): void {
 		if ( ! $this->wizard->is_permitted() ) {
@@ -128,6 +132,7 @@ final class Screen {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function step( string $key, array $step ): void {
 		$set = $this->wizard->fields_to_render( $step );
@@ -204,6 +209,7 @@ final class Screen {
 	 * @param string $key The current step's key.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function back( string $key ): void {
 		$previous = $this->wizard->adjacent( $key, -1 );
@@ -230,6 +236,7 @@ final class Screen {
 	 * @param string $description The line under it.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function heading( string $title, string $description ): void {
 		echo '<div class="onboarding__header">';
@@ -253,6 +260,7 @@ final class Screen {
 	 * @param FieldSet|null $set The step's fields.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function errors( ?FieldSet $set ): void {
 		$errors = $this->wizard->errors();
@@ -299,6 +307,7 @@ final class Screen {
 	 * @param bool                 $has_fields Whether any field stores an answer.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function actions( string $key, array $step, bool $has_fields ): void {
 		$is_last = $this->wizard->is_last( $key );
@@ -339,6 +348,7 @@ final class Screen {
 	 * The screen after the last step.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function finish(): void {
 		$finish = (array) $this->wizard->get( 'finish' );

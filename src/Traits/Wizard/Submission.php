@@ -21,6 +21,8 @@ use WP_Error;
  * Taking a step's submission: checked, held as a draft, saved, skipped or finished.
  *
  * Part of Wizard: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Submission {
 
@@ -33,6 +35,7 @@ trait Submission {
 	 * did not pass and is drawn again with its errors.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function submit(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified two lines down, once the step is known.
@@ -92,6 +95,7 @@ trait Submission {
 	 * What the submission asked for.
 	 *
 	 * @return string next, skip or later.
+	 * @since 1.0.0
 	 */
 	private function intent(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- submit() verified the nonce.
@@ -107,6 +111,7 @@ trait Submission {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return never
+	 * @since 1.0.0
 	 */
 	private function skip( string $key, array $step ): never {
 		// A step that cannot be skipped is drawn again, not advanced: a
@@ -141,6 +146,7 @@ trait Submission {
 	 * Record the wizard as finished and go wherever it ends.
 	 *
 	 * @return never
+	 * @since 1.0.0
 	 */
 	private function finish(): never {
 		$this->complete();
@@ -176,6 +182,7 @@ trait Submission {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return array<string, string> Messages keyed by field, or by STEP_ERROR.
+	 * @since 1.0.0
 	 */
 	private function attempt( string $key, array $step ): array {
 		$draft  = new Draft( $this->context() );
@@ -263,6 +270,7 @@ trait Submission {
 	 * @param array<string, string> $errors What it refused.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private function values( ?FieldSet $set, Draft $draft, array $errors ): array {
 		$values = $draft->values();
@@ -296,6 +304,7 @@ trait Submission {
 	 * @param array<string, mixed> $values The answers.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	private function check( array $step, array $values ): array {
 		if ( ! is_callable( $step['validate'] ) ) {
@@ -347,6 +356,7 @@ trait Submission {
 	 * @param mixed $result True, null or nothing to pass; false, a string or a WP_Error to refuse.
 	 *
 	 * @return string Empty when it passed.
+	 * @since 1.0.0
 	 */
 	private static function message( mixed $result ): string {
 		if ( $result instanceof WP_Error ) {
@@ -373,6 +383,7 @@ trait Submission {
 	 * @param array<string, string> $errors The refusals.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function hold( ?FieldSet $set, Draft $draft, array $errors ): void {
 		$this->submitted = $draft;
@@ -409,6 +420,7 @@ trait Submission {
 	 * the only place that knows a number from an email address.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private function raw_input(): array {
 		$name = $this->input_name();
@@ -423,6 +435,7 @@ trait Submission {
 	 * @param string $url Where to.
 	 *
 	 * @return never
+	 * @since 1.0.0
 	 */
 	private function go( string $url ): never {
 		wp_safe_redirect( $url );

@@ -30,6 +30,8 @@ use SugarCommerce\Fields\Field;
  * what makes a password box left empty mean "keep what is saved": the kit
  * asks the store whether something is there, and an empty in-memory array
  * would answer no and refuse a required key that is in fact set.
+ *
+ * @since 1.0.0
  */
 final class Draft implements Context {
 
@@ -55,9 +57,10 @@ final class Draft implements Context {
 	private array $deleted = [];
 
 	/**
-	 * Construct.
+	 * A draft in front of the store the answers will go to.
 	 *
 	 * @param Context $store The real store.
+	 * @since 1.0.0
 	 */
 	public function __construct( Context $store ) {
 		$this->store = $store;
@@ -70,6 +73,7 @@ final class Draft implements Context {
 	 * @param Field      $field     The field.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function read( int|string $object_id, Field $field ): mixed {
@@ -94,6 +98,7 @@ final class Draft implements Context {
 	 * @param mixed      $value     The sanitized value.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function write( int|string $object_id, Field $field, mixed $value ): void {
@@ -109,6 +114,7 @@ final class Draft implements Context {
 	 * @param Field      $field     The field.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function delete( int|string $object_id, Field $field ): void {
@@ -121,6 +127,7 @@ final class Draft implements Context {
 	 * What the step would store: written values, and null for cleared ones.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	public function values(): array {
 		$values = array_map( static fn( array $entry ): mixed => $entry[1], $this->written );
@@ -141,6 +148,7 @@ final class Draft implements Context {
 	 * @param string $key The field.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function touched( string $key ): bool {
 		return isset( $this->written[ $key ] ) || isset( $this->deleted[ $key ] );
@@ -155,6 +163,7 @@ final class Draft implements Context {
 	 * @param array<string, mixed> $values Values by field.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function replace( array $values ): void {
 		foreach ( $values as $key => $value ) {
@@ -168,6 +177,7 @@ final class Draft implements Context {
 	 * Store everything, in one go.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function commit(): void {
 		foreach ( $this->deleted as $field ) {

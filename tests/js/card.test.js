@@ -23,6 +23,9 @@ import {
 	settle,
 } from './support/card';
 
+/**
+ * Unbind what the last wire() bound; nothing before the first.
+ */
 let unbind = () => {};
 
 /**
@@ -39,6 +42,12 @@ function wire( answer ) {
 	return apiFetch;
 }
 
+/**
+ * Click an element.
+ *
+ * @param {string} selector The element.
+ * @return {MouseEvent} The event, to see whether it was cancelled.
+ */
 const click = ( selector ) => {
 	const element = document.querySelector( selector );
 	const event = new window.MouseEvent( 'click', {
@@ -51,6 +60,11 @@ const click = ( selector ) => {
 	return event;
 };
 
+/**
+ * What the card's live region says.
+ *
+ * @return {string} Its text.
+ */
 const said = () =>
 	document.querySelector( '.onboarding-checklist [aria-live]' ).textContent;
 

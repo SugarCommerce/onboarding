@@ -18,6 +18,8 @@ use SugarCommerce\Onboarding\Checklist;
  * Whether a checklist shows, per user: dismissed, expanded, permitted.
  *
  * Part of Checklist: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Visibility {
 
@@ -27,6 +29,7 @@ trait Visibility {
 	 * @param int $user_id The person. The current one by default.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_dismissed( int $user_id = 0 ): bool {
 		$user_id = 0 === $user_id ? get_current_user_id() : $user_id;
@@ -41,6 +44,7 @@ trait Visibility {
 	 * @param int  $user_id   The person. The current one by default.
 	 *
 	 * @return bool False when there is nobody to hide it for, or it cannot be dismissed.
+	 * @since 1.0.0
 	 */
 	public function dismiss( bool $dismissed = true, int $user_id = 0 ): bool {
 		$user_id = 0 === $user_id ? get_current_user_id() : $user_id;
@@ -73,6 +77,7 @@ trait Visibility {
 	 * The user meta key holding a dismissal.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function dismissal_key(): string {
 		return str_replace( '-', '_', sanitize_key( $this->id ) ) . '_checklist_dismissed';
@@ -88,6 +93,7 @@ trait Visibility {
 	 * @param int $user_id The person. The current one by default.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_expanded( int $user_id = 0 ): bool {
 		$user_id = 0 === $user_id ? get_current_user_id() : $user_id;
@@ -102,6 +108,7 @@ trait Visibility {
 	 * @param int  $user_id  The person. The current one by default.
 	 *
 	 * @return bool False when there is nobody to remember it for.
+	 * @since 1.0.0
 	 */
 	public function expand( bool $expanded = true, int $user_id = 0 ): bool {
 		$user_id = 0 === $user_id ? get_current_user_id() : $user_id;
@@ -124,6 +131,7 @@ trait Visibility {
 	 * The user meta key holding whether the full list is kept open.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function expanded_key(): string {
 		return str_replace( '-', '_', sanitize_key( $this->id ) ) . '_checklist_expanded';
@@ -133,6 +141,7 @@ trait Visibility {
 	 * Whether the card should be drawn for the current person at all.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_visible(): bool {
 		if ( ! $this->is_permitted() || [] === $this->tasks() ) {

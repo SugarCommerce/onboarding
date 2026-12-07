@@ -22,6 +22,8 @@ use SugarCommerce\Settings\Page;
  * A step's fields: where their values live, and the set drawn and saved.
  *
  * Part of Wizard: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Fields {
 
@@ -29,6 +31,7 @@ trait Fields {
 	 * Where this wizard's answers are stored.
 	 *
 	 * @return Context
+	 * @since 1.0.0
 	 */
 	public function context(): Context {
 		$context = $this->config['context'];
@@ -68,6 +71,7 @@ trait Fields {
 	 * @param Context|null         $context Where values come from and go.
 	 *
 	 * @return FieldSet|null Null when the step has no fields.
+	 * @since 1.0.0
 	 */
 	public function fields( array $step, ?Context $context = null ): ?FieldSet {
 		$configs = [];
@@ -101,6 +105,7 @@ trait Fields {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return FieldSet|null
+	 * @since 1.0.0
 	 */
 	public function fields_to_render( array $step ): ?FieldSet {
 		return $this->fields( $step, $this->submitted );
@@ -112,6 +117,7 @@ trait Fields {
 	 * @param string $key The field's key.
 	 *
 	 * @return mixed Null when no step has the field, or nothing is stored.
+	 * @since 1.0.0
 	 */
 	public function value( string $key ): mixed {
 		foreach ( $this->all_steps() as $step ) {
@@ -131,6 +137,7 @@ trait Fields {
 	 * The name a step's fields are submitted under.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function input_name(): string {
 		return 'onboarding_' . str_replace( '-', '_', sanitize_key( $this->id ) );
@@ -140,6 +147,7 @@ trait Fields {
 	 * Errors from a submission that did not pass.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public function errors(): array {
 		return $this->errors;

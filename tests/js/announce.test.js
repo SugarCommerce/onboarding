@@ -23,6 +23,11 @@ function frames() {
 	};
 }
 
+/**
+ * A checklist card with its live region, alone on the page.
+ *
+ * @return {Element} The card.
+ */
 const card = () => {
 	document.body.innerHTML =
 		'<section class="onboarding-checklist"><p aria-live="polite">Before.</p></section>';

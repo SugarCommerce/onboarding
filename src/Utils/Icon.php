@@ -24,6 +24,7 @@ use SugarCommerce\Fields\Icons\Icons;
  * `sugarcommerce-icon` class, which the stylesheets size.
  *
  * @internal
+ * @since 1.0.0
  */
 final class Icon {
 
@@ -35,6 +36,7 @@ final class Icon {
 	 *
 	 * @return string Safe markup; empty for a value that is neither form, or
 	 *                an icon no set has.
+	 * @since 1.0.0
 	 */
 	public static function render( string $value, string $classes = '' ): string {
 		return Icons::render( $value, [ 'class' => $classes ] );

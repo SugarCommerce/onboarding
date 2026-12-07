@@ -18,6 +18,8 @@ use SugarCommerce\Onboarding\Utils\Icon;
  * The wizard's top bar, rail and stepper: where the user is, and what is done.
  *
  * Part of Screen: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Progress {
 
@@ -25,6 +27,7 @@ trait Progress {
 	 * The strip across the top: whose setup this is, and the way out.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function bar(): void {
 		$logo  = (string) $this->wizard->get( 'logo', '' );
@@ -57,6 +60,7 @@ trait Progress {
 	 * @param bool   $finished Whether this is the finish screen.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function rail( string $current, bool $finished ): void {
 		$steps    = $this->wizard->steps();
@@ -149,6 +153,7 @@ trait Progress {
 	 * @param bool   $finished Whether this is the finish screen.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function stepper( string $current, bool $finished ): void {
 		$steps    = $this->wizard->steps();
@@ -223,6 +228,7 @@ trait Progress {
 	 * @param array<string, mixed> $step The step.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function short_title( array $step ): string {
 		$short = (string) $step['short_title'];
@@ -237,6 +243,7 @@ trait Progress {
 	 * @param int    $position Its place in the list, from one.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function marker( string $status, int $position ): string {
 		if ( 'done' === $status ) {
@@ -260,6 +267,7 @@ trait Progress {
 	 * @param string $status done, skipped or todo.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function status_text( string $status ): string {
 		if ( 'skipped' === $status ) {

@@ -22,6 +22,8 @@ use SugarCommerce\Plugin\Assets;
  * The wizard's page in wp-admin: its hidden menu item, its scripts and its endpoints.
  *
  * Part of Wizard: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Admin {
 
@@ -29,6 +31,7 @@ trait Admin {
 	 * Register the wizard's admin page.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register_menu(): void {
 		$this->hook = (string) add_submenu_page(
@@ -45,6 +48,7 @@ trait Admin {
 	 * Take the menu item back out, leaving the page reachable.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function hide_menu(): void {
 		if ( (bool) $this->config['hidden'] ) {
@@ -56,6 +60,7 @@ trait Admin {
 	 * The screen hook the page was registered under.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function hook(): string {
 		return $this->hook;
@@ -65,6 +70,7 @@ trait Admin {
 	 * Whether the request is on this wizard's page.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_current(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which page is being viewed.
@@ -77,6 +83,7 @@ trait Admin {
 	 * Load what the current screen needs.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue(): void {
 		$step = $this->is_finish_screen() ? null : $this->step( $this->current_key() );
@@ -109,6 +116,7 @@ trait Admin {
 	 * depend on an answer saved a moment ago.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register_endpoints(): void {
 		foreach ( $this->all_steps() as $step ) {

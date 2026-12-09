@@ -57,6 +57,7 @@ final class EveryFieldTypeTest extends OnboardingTestCase {
 		'image'           => '5',
 		'file'            => '5',
 		'gallery'         => [ '5', '6' ],
+		'attachments'     => [ 'https://example.com/manual.pdf' ],
 		'files'           => [
 			[
 				'name' => 'Manual',
@@ -303,7 +304,9 @@ final class EveryFieldTypeTest extends OnboardingTestCase {
 			$wizard = $this->holding( $type );
 			$field  = $wizard->fields( $wizard->all_steps()['field'] )->field( 'subject' );
 
-			if ( null === $field || ! $field->type()->stores_value() ) {
+			// A file sent with a public form: only a real upload in a real
+			// request is one.
+			if ( null === $field || ! $field->type()->stores_value() || 'upload' === $type ) {
 				continue;
 			}
 

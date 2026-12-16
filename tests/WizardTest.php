@@ -472,6 +472,54 @@ final class WizardTest extends OnboardingTestCase {
 	}
 
 	/**
+	 * A step that needs answers and was given none leaves, and the wizard
+	 * opens on it again. Half an answer is still said to be wrong: leaving
+	 * would lose it without a word.
+	 */
+	public function test_finishing_later_with_a_step_left_blank(): void {
+		$wizard = $this->wizard(
+			[
+				'exit_url' => 'https://example.test/wp-admin/admin.php?page=myplugin-home',
+				'steps'    => [
+					'keys' => [
+						'title'  => 'Keys',
+						'fields' => [
+							'public_key' => [
+								'type'     => 'text',
+								'label'    => 'Public key',
+								'required' => true,
+							],
+							'secret_key' => [
+								'type'     => 'text',
+								'label'    => 'Secret key',
+								'required' => true,
+							],
+						],
+					],
+					'done' => [ 'title' => 'Done' ],
+				],
+			]
+		);
+
+		$blank = [
+			'public_key' => '',
+			'secret_key' => ' ',
+		];
+
+		$this->assertNull( $this->submit( $wizard, 'keys', $blank ), 'Continue still asks.' );
+		$this->assertNull( $this->submit( $wizard, 'keys', [ 'public_key' => 'pk' ] + $blank, 'later' ), 'Half an answer is not dropped.' );
+		$this->assertSame(
+			'https://example.test/wp-admin/admin.php?page=myplugin-home',
+			$this->submit( $wizard, 'keys', $blank, 'later' )
+		);
+
+		$_GET = [];
+
+		$this->assertSame( 'keys', $wizard->current_key() );
+		$this->assertNotSame( 'done', $wizard->statuses()['keys'] );
+	}
+
+	/**
 	 * An unknown intent is Continue.
 	 */
 	public function test_an_unknown_intent_is_continue(): void {

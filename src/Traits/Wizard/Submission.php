@@ -69,6 +69,13 @@ trait Submission {
 		$errors = $this->attempt( $key, $step );
 
 		if ( [] !== $errors ) {
+			// Nothing typed is nothing to put right: somebody who has not
+			// got the answers yet may leave, and comes back to this step.
+			if ( 'later' === $intent && self::is_blank( $this->raw_input() ) ) {
+				$this->state()->set_current( $key );
+				$this->go( $this->exit_url() );
+			}
+
 			$this->errors = $errors;
 
 			return;
@@ -427,6 +434,24 @@ trait Submission {
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- submit() verified the nonce; the field set unslashes and sanitizes, per field.
 		return isset( $_POST[ $name ] ) ? (array) $_POST[ $name ] : [];
+	}
+
+	/**
+	 * Whether a submission has no answer in it at all.
+	 *
+	 * @param array<array-key, mixed> $input The submission, as raw_input() gives it.
+	 *
+	 * @return bool
+	 * @since 1.0.0
+	 */
+	private static function is_blank( array $input ): bool {
+		foreach ( $input as $value ) {
+			if ( is_array( $value ) ? ! self::is_blank( $value ) : '' !== trim( (string) $value ) ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

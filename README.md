@@ -324,7 +324,9 @@ The long form takes an operator: `[ 'field' => 'orders', 'operator' => '>', 'val
 
 Skip stores nothing and remembers the step as skipped, so the progress says
 so and the step is there to come back to. Save and Finish Later stores the
-step if it passes and leaves to `exit_url`. Opening the wizard again, by its
+step if it passes and leaves to `exit_url`. A step that needs an answer and
+was left blank is not refused: it leaves, and the wizard opens there again.
+Opening the wizard again, by its
 URL or from the checklist, lands on the first step nobody has dealt with.
 Steps already dealt with are links in the progress; steps ahead cannot be
 opened by URL, since they may depend on an answer not given yet.

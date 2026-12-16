@@ -189,7 +189,7 @@ trait Progress {
 		printf( '<ol class="onboarding__segments" style="--onboarding-steps:%d">', (int) $total );
 
 		foreach ( $steps as $key => $step ) {
-			$status    = $finished ? 'done' : $statuses[ $key ];
+			$status    = $finished && 'todo' === $statuses[ $key ] ? 'done' : $statuses[ $key ];
 			$is_here   = $key === $current;
 			$reachable = ! $is_here && $this->wizard->is_reachable( $key );
 

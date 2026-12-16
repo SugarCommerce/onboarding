@@ -689,11 +689,18 @@ body.onboarding-layout-focus {
 }
 
 .onboarding .field-kit__field > label,
+.onboarding .field-kit__label-row > label,
 .onboarding .field-kit__legend {
-	margin-bottom: 6px;
 	color: var(--onboarding-text);
 	font-size: 13px;
 	font-weight: 600;
+}
+
+/* With a help icon the label is in a row beside it, and the row has the room. */
+.onboarding .field-kit__field > label,
+.onboarding .field-kit__field > .field-kit__label-row,
+.onboarding .field-kit__legend {
+	margin-bottom: 6px;
 }
 
 .onboarding .description,

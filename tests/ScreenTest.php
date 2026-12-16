@@ -489,6 +489,33 @@ final class ScreenTest extends OnboardingTestCase {
 	}
 
 	/**
+	 * At the end a step that was passed over is still said to be skipped,
+	 * beside a checklist that still asks for it.
+	 */
+	public function test_the_last_screen_does_not_tick_a_skipped_step(): void {
+		$wizard = $this->wizard(
+			[
+				'steps' => [
+					'shop' => [ 'title' => 'Shop' ],
+					'keys' => [
+						'title'     => 'Keys',
+						'skippable' => true,
+					],
+				],
+			]
+		);
+
+		$wizard->state()->mark_done( 'shop' );
+		$wizard->state()->mark_skipped( 'keys' );
+		$wizard->complete();
+
+		$html = $this->render( $wizard, [ 'finished' => 1 ] );
+
+		$this->assertSame( 1, substr_count( $html, 'onboarding__segment--done' ) );
+		$this->assertSame( 1, substr_count( $html, 'onboarding__segment--skipped' ) );
+	}
+
+	/**
 	 * A link that leaves the site opens a new tab and says so.
 	 */
 	public function test_an_external_link_says_that_it_is_external(): void {

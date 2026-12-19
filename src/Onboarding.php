@@ -66,7 +66,10 @@ final class Onboarding {
 	public static function register( string $id, array $config ): ?Wizard {
 		$id = sanitize_key( $id );
 
-		if ( '' === $id || [] === (array) ( $config['steps'] ?? [] ) ) {
+		// Steps, or a function that builds them when they are first wanted.
+		$steps = $config['steps'] ?? [];
+
+		if ( '' === $id || ( ( is_array( $steps ) || ! is_callable( $steps ) ) && [] === (array) $steps ) ) {
 			return null;
 		}
 

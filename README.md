@@ -107,6 +107,11 @@ into the same values rather than a second copy of them.
 
 ## Steps
 
+`steps` is the list, or a function that returns it (given the wizard),
+called the first time the steps are wanted: a wizard is registered on every
+request, and steps with many fields need not be built on the ones that never
+show it.
+
 A step is a screen. Any step may hold any of these, drawn top to bottom:
 `image`, `content` (filtered through `wp_kses_post()`), `items` (an icon and a
 line or two each), a `render` callback, `fields`, and `links`. A step with only

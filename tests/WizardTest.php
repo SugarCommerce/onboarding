@@ -40,6 +40,33 @@ final class WizardTest extends OnboardingTestCase {
 	/**
 	 * Registering attaches every hook the screen and the routes need, once.
 	 */
+	/**
+	 * Steps given as a function are built the first time they are wanted,
+	 * once, not when the wizard is registered: a plugin registers its
+	 * wizard on every request, and building every step's fields to put
+	 * them away unread costs every request that.
+	 */
+	public function test_steps_can_be_built_when_first_wanted(): void {
+		$calls  = 0;
+		$steps  = $this->steps();
+		$wizard = Onboarding::register(
+			'lazy',
+			[
+				'steps' => static function ( Wizard $wizard ) use ( &$calls, $steps ): array {
+					++$calls;
+
+					return $steps;
+				},
+			]
+		);
+
+		$this->assertInstanceOf( Wizard::class, $wizard );
+		$this->assertSame( 0, $calls, 'Registering builds no step.' );
+		$this->assertSame( array_keys( $steps ), array_keys( $wizard->all_steps() ) );
+		$wizard->all_steps();
+		$this->assertSame( 1, $calls, 'Built once.' );
+	}
+
 	public function test_the_shared_hooks_are_attached_once(): void {
 		$this->wizard();
 		$this->wizard( [], 'another' );

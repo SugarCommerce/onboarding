@@ -27,9 +27,10 @@ trait Steps {
 	/**
 	 * Every step, whether or not it applies right now.
 	 *
-	 * Filtered once, the first time anything asks, rather than when the
-	 * wizard is registered: an add-on that adds a step of its own may well
-	 * load after the plugin that owns the wizard.
+	 * Built and filtered once, the first time anything asks, rather than
+	 * when the wizard is registered: an add-on that adds a step of its own
+	 * may well load after the plugin that owns the wizard, and `steps` may
+	 * be a function that builds them, given the wizard.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 * @since 1.0.0
@@ -39,7 +40,11 @@ trait Steps {
 			return $this->all_steps;
 		}
 
-		$steps = (array) $this->config['steps'];
+		// Given as a function, built now, the first time: so a wizard that
+		// is registered on every request builds its steps only on the
+		// requests that want them.
+		$steps = $this->config['steps'];
+		$steps = (array) ( ! is_array( $steps ) && is_callable( $steps ) ? $steps( $this ) : $steps );
 
 		/**
 		 * Filter a wizard's steps, to add, remove or reorder them.

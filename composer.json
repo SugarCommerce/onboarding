@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/onboarding",
-  "description": "A plugin's first-run setup wizard and the setup checklist that stays until the work is done, described as steps and tasks, with every answer stored where the settings page reads it.",
+  "description": "A setup wizard and checklist for WordPress plugins.",
   "homepage": "https://github.com/SugarCommerce/onboarding",
   "type": "library",
   "license": "GPL-2.0-or-later",

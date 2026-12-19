@@ -1,4 +1,4 @@
-# SugarCommerce Onboarding
+# Onboarding
 
 A first-run setup wizard and a setup checklist for a WordPress plugin,
 described as steps and tasks rather than built as screens.
